@@ -1,5 +1,7 @@
 # noparrot-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-dezzzit-noparrot-mcp-9664fd23/badge.svg)](https://www.tensorblock.co/mcp/servers/github-dezzzit-noparrot-mcp-9664fd23)
+
 An MCP server that lets your AI assistant search and read the calls and meetings
 your company keeps in NoParrot, on your own server.
 
