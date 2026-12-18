@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "noparrot-mcp"
+version = "0.1.0"
+description = "Read-only MCP server that lets an AI assistant search and read a company's NoParrot archive of calls and meetings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "NoParrot" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "meeting-transcripts",
+    "call-recordings",
+    "on-prem",
+    "noparrot",
+]
+dependencies = ["mcp>=1.27,<2", "httpx>=0.27,<1", "anyio>=4.5,<5", "pydantic>=2,<3"]
+
+[project.urls]
+Homepage = "https://noparrot.com/how/your-agents/"
+Repository = "https://github.com/dezzzit/noparrot-mcp"
+Issues = "https://github.com/dezzzit/noparrot-mcp/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.15,<0.16"]
+
+[project.scripts]
+noparrot-mcp = "noparrot_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/noparrot_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/noparrot_mcp",
+    "tests",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE",
+    "NOTICE",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+markers = ["stdio: requires permission to launch a local subprocess"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
